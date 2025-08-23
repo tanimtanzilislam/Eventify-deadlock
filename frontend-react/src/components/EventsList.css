@@ -1,0 +1,93 @@
+.events-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  padding: 30px;
+}
+
+/* Card Styling */
+.event-card {
+  background: linear-gradient(135deg, #f093fb, #f5576c, #ff6a00); /* colorful gradient */
+  border-radius: 16px;
+  width: 260px; /* slightly bigger */
+  padding: 25px;
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+
+/* Hover effect */
+.event-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* Title */
+.event-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Date */
+.event-card p {
+  margin: 0 0 18px 0;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Button */
+.event-card button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #ff4e00;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.event-card button:hover {
+  background-color: #ffe5d1;
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .event-card {
+    width: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .event-card {
+    width: 200px;
+    padding: 20px;
+  }
+
+  .event-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .event-card p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .event-card {
+    width: 90%;
+    padding: 18px;
+  }
+
+  .event-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .event-card p {
+    font-size: 0.95rem;
+  }
+}
