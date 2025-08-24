@@ -1,49 +1,48 @@
-// src/pages/Admin/EventForm.jsx
-import React, { useState, useEffect } from "react";
+// src/Admin/EventForm.jsx
+import React, { useState } from "react";
 
-export default function EventForm({ onSave, eventToEdit }) {
-  const [title, setTitle] = useState(eventToEdit?.title || "");
-  const [date, setDate] = useState(eventToEdit?.date || "");
-
-  useEffect(() => {
-    if(eventToEdit) {
-      setTitle(eventToEdit.title);
-      setDate(eventToEdit.date);
-    }
-  }, [eventToEdit]);
+export default function EventForm() {
+  const [title, setTitle] = useState("");
+  const [date, setDate] = useState("");
+  const [location, setLocation] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave({ id: eventToEdit?.id || Date.now(), title, date });
-    setTitle(""); setDate("");
+    alert(`Event Created: ${title}, ${date}, ${location}`);
+    
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white p-6 rounded shadow max-w-md">
-      <h2 className="text-xl font-bold mb-4">{eventToEdit ? "Edit Event" : "Create Event"}</h2>
-      <div className="mb-4">
-        <label className="block mb-1">Title:</label>
+    <div className="p-6 bg-white rounded shadow-md w-full">
+      <h2 className="text-xl font-bold mb-4">Create / Edit Event</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="text"
+          placeholder="Event Title"
           value={title}
-          onChange={e => setTitle(e.target.value)}
+          onChange={(e) => setTitle(e.target.value)}
           className="w-full border p-2 rounded"
-          required
         />
-      </div>
-      <div className="mb-4">
-        <label className="block mb-1">Date:</label>
         <input
           type="date"
           value={date}
-          onChange={e => setDate(e.target.value)}
+          onChange={(e) => setDate(e.target.value)}
           className="w-full border p-2 rounded"
-          required
         />
-      </div>
-      <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-        {eventToEdit ? "Update Event" : "Create Event"}
-      </button>
-    </form>
+        <input
+          type="text"
+          placeholder="Location"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          className="w-full border p-2 rounded"
+        />
+        <button
+          type="submit"
+          className="bg-blue-500 text-white px-4 py-2 rounded"
+        >
+          Save Event
+        </button>
+      </form>
+    </div>
   );
 }

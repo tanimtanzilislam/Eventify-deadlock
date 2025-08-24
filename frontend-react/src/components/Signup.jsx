@@ -1,18 +1,20 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-export default function Signup({ isModal, closeModal }) {
+export default function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     alert(`Registered Email: ${email}`);
-    if (isModal) closeModal(); // Close modal after signup
+    navigate("/"); // signup success -> homepage
   };
 
   return (
-    <form onSubmit={handleSubmit} className={`w-full ${isModal ? '' : 'min-h-screen flex items-center justify-center bg-gray-100'} `}>
-      <div className={`${isModal ? '' : 'bg-white p-8 rounded-lg shadow-lg w-96 mx-auto'} `}>
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <form onSubmit={handleSubmit} className="bg-white p-8 rounded-lg shadow-lg w-96">
         <h2 className="text-2xl font-bold mb-6 text-center">Signup</h2>
         <input 
           type="email" 
@@ -33,7 +35,7 @@ export default function Signup({ isModal, closeModal }) {
         <button type="submit" className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 transition">
           Signup
         </button>
-      </div>
-    </form>
+      </form>
+    </div>
   );
 }
